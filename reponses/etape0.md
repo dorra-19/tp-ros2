@@ -10,7 +10,8 @@
 
 Collez ici le résultat de la boucle de vérification (Tuto 05, étape 5) :
 
-```OK      turtlesim
+```text
+OK      turtlesim
 OK      demo_nodes_py
 OK      robot_state_publisher
 OK      joint_state_publisher_gui
