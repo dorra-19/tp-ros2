@@ -1,0 +1,10 @@
+digraph G {
+"bras" -> "avant_bras"[label=" Broadcaster: default_authority\nAverage rate: 10.196\nBuffer length: 5.1\nMost recent transform: 1797518653.917049\nOldest transform: 1797518648.816869\n"];
+"base" -> "bras"[label=" Broadcaster: default_authority\nAverage rate: 10.196\nBuffer length: 5.1\nMost recent transform: 1797518653.917049\nOldest transform: 1797518648.816869\n"];
+"paume" -> "doigt"[label=" Broadcaster: default_authority\nAverage rate: 10.196\nBuffer length: 5.1\nMost recent transform: 1797518653.917049\nOldest transform: 1797518648.816869\n"];
+"avant_bras" -> "paume"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1797518653.9371092"[ shape=plaintext ] ;
+}->"base";
+}
