@@ -1,4 +1,4 @@
-# TP ROS 2 — Prénom NOM
+# TP ROS 2 — Dorra SAADALLAH et Wissal BOUKAIBAT
 
 Module **Initiation Linux · Git · ROS 2 · RViz · Gazebo · MoveIt 2** — Université Évry Paris-Saclay
 
@@ -67,11 +67,11 @@ Cochez les cases au fur et à mesure (remplacez `[ ]` par `[x]`) et poussez ce f
 
 ### Étape 0 — Mise en place · Tuto 05
 
-- [ ] 🥉 ROS 2 chargé automatiquement, `ROS_DOMAIN_ID` réglé, talker et listener communiquent
-- [ ] 🥉 Tous les paquets du TP sont présents (boucle de vérification du Tuto 05)
-- [ ] 🥉 Dépôt créé depuis le modèle, enseignant ajouté en collaborateur
-- [ ] 🥉 `ros2 launch tp_moveit_py moveit_py.launch.py` affiche `Vérification réussie`
-- [ ] 🥉 `reponses/etape0.md` complété, tag `etape0` poussé
+- [x] 🥉 ROS 2 chargé automatiquement, `ROS_DOMAIN_ID` réglé, talker et listener communiquent
+- [x] 🥉 Tous les paquets du TP sont présents (boucle de vérification du Tuto 05)
+- [x] 🥉 Dépôt créé depuis le modèle, enseignant ajouté en collaborateur
+- [x] 🥉 `ros2 launch tp_moveit_py moveit_py.launch.py` affiche `Vérification réussie`
+- [x] 🥉 `reponses/etape0.md` complété, tag `etape0` poussé
 
 ### Étape 1 — Découvrir ROS 2 · Tuto 06
 
