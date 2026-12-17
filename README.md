@@ -82,10 +82,10 @@ Cochez les cases au fur et à mesure (remplacez `[ ]` par `[x]`) et poussez ce f
 
 ### Étape 2 — Publish / subscribe · Tuto 07
 
-- [ ] 🥉 Créer le package `mon_package` et le nœud `bavard` ; le compiler, le lancer, l'observer avec les outils `ros2`
-- [ ] 🥈 Écrire le nœud abonné `ecouteur` ; faire les modifications guidées du tuto
+- [x] 🥉 Créer le package `mon_package` et le nœud `bavard` ; le compiler, le lancer, l'observer avec les outils `ros2`
+- [x] 🥈 Écrire le nœud abonné `ecouteur` ; faire les modifications guidées du tuto
 - [ ] 🥇 Faire communiquer votre nœud avec celui d'un voisin (même `ROS_DOMAIN_ID`), ou ajouter un paramètre ROS à `bavard`
-- [ ] Réponses dans `reponses/etape2.md`, tag `etape2` poussé
+- [x] Réponses dans `reponses/etape2.md`, tag `etape2` poussé
 
 ### Étape 3 — Décrire et voir un robot · Tuto 08
 
@@ -111,4 +111,12 @@ Cochez les cases au fur et à mesure (remplacez `[ ]` par `[x]`) et poussez ce f
 
 ```bash
 
+```
+
+### Étape 2 : bavard et ecouteur
+
+```bash
+source install/setup.bash
+ros2 run mon_package bavard      # terminal 1
+ros2 run mon_package ecouteur    # terminal 2
 ```
