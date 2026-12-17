@@ -29,6 +29,8 @@ Réponses aux questions :
 
 **Q5.** L'épaule est une articulation revolute : elle ne permet qu'une rotation, donc l'origine du repère bras reste au même endroit et seule son orientation change. Le 0,3 vient de `<origin xyz="0 0 0.3">` dans le joint : l'épaule est 30 cm au-dessus de la base.
 
+Arbre des repères : [PDF](images/frames_2026-12-17_15.44.13.pdf)
+
 **Q6.** C'est joint_state_publisher_gui : il fournit les positions des articulations sur /joint_states. Un robot réel publierait sur ce même topic les angles mesurés par ses encodeurs (sensor_msgs/msg/JointState).
 
 ## 🥈 Argent — coude, pince et fichier launch
@@ -59,8 +61,6 @@ Commandes utilisées :
 Réponses aux questions :
 
 
-Capture (à enregistrer dans `images/`) :
 
-![Capture étape 3](images/etape3.png)
 
 ## Remarques, difficultés

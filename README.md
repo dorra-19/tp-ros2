@@ -89,11 +89,11 @@ Cochez les cases au fur et à mesure (remplacez `[ ]` par `[x]`) et poussez ce f
 
 ### Étape 3 — Décrire et voir un robot · Tuto 08
 
-- [ ] 🥉 Package `mini_bras` : décrire le mini-bras en URDF, le vérifier (`check_urdf`), l'afficher dans RViz et le bouger avec les curseurs
-- [ ] 🥉 Observer les repères : `tf2_echo`, `view_frames`
-- [ ] 🥈 Ajouter un coude et une pince (trois articulations) ; un fichier launch qui démarre tout
+- [x] 🥉 Package `mini_bras` : décrire le mini-bras en URDF, le vérifier (`check_urdf`), l'afficher dans RViz et le bouger avec les curseurs
+- [x] 🥉 Observer les repères : `tf2_echo`, `view_frames`
+- [x] 🥈 Ajouter un coude et une pince (trois articulations) ; un fichier launch qui démarre tout
 - [ ] 🥇 Réécrire la description en xacro
-- [ ] Réponses dans `reponses/etape3.md`, tag `etape3` poussé
+- [x] Réponses dans `reponses/etape3.md`, tag `etape3` poussé
 
 ### Étape 4 — Planifier avec MoveIt · Tutos 09 et 10 (défi : Tuto 11)
 
@@ -119,4 +119,11 @@ Cochez les cases au fur et à mesure (remplacez `[ ]` par `[x]`) et poussez ce f
 source install/setup.bash
 ros2 run mon_package bavard      # terminal 1
 ros2 run mon_package ecouteur    # terminal 2
+```
+
+### Étape 3 : mini-bras
+
+```bash
+source install/setup.bash
+ros2 launch mini_bras mini_bras.launch.py
 ```
