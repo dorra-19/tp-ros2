@@ -97,7 +97,7 @@ Cochez les cases au fur et à mesure (remplacez `[ ]` par `[x]`) et poussez ce f
 
 ### Étape 4 — Planifier avec MoveIt · Tutos 09 et 10 (défi : Tuto 11)
 
-- [ ] 🥉 Dans RViz : planifier et exécuter un mouvement du Panda, aller à une pose nommée, ajouter un obstacle et replanifier
+- [x] 🥉 Dans RViz : planifier et exécuter un mouvement du Panda, aller à une pose nommée, ajouter un obstacle et replanifier
 - [ ] 🥉 Lancer `sequence.py` : pose nommée, puis pose cartésienne
 - [ ] 🥈 Compléter les TODO de `sequence.py` : pince, obstacle, trois poses qui contournent l'obstacle
 - [ ] 🥇 Prise et dépose simulée d'un objet (`prise.py`, Tuto 10), **ou** découvrir Gazebo et ros2_control (Tuto 11)
