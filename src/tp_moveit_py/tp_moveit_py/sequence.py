@@ -85,14 +85,23 @@ def main():
     arm.set_goal_state(pose_stamped_msg=pose_pince_vers_le_bas(0.4, 0.2, 0.4), pose_link="panda_link8")
     plan_and_execute(panda, arm, logger)
 
-    # 3. TODO : ouvrir puis fermer la pince
-    #    (groupe « hand », poses nommées « open » et « close »)
+    # 3. Pince : ouvrir puis fermer
+    hand.set_start_state_to_current_state()
+    hand.set_goal_state(configuration_name="open")
+    plan_and_execute(panda, hand, logger)
 
-    # 4. TODO : ajouter un obstacle avec ajouter_boite(...) entre deux poses,
-    #    par exemple une boîte de 5 cm x 40 cm x 50 cm centrée en (0.45, 0.0, 0.25)
+    hand.set_start_state_to_current_state()
+    hand.set_goal_state(configuration_name="close")
+    plan_and_execute(panda, hand, logger)
 
-    # 5. TODO : enchaîner trois poses cartésiennes de part et d'autre de l'obstacle,
-    #    et vérifier dans RViz que le bras le contourne
+    # 4. Obstacle : un mur devant le robot
+    ajouter_boite(scene, "mur", (0.45, 0.0, 0.25), (0.05, 0.4, 0.5))
+
+    # 5. Trois poses de part et d'autre du mur
+    for y in (0.3, -0.3, 0.3):
+        arm.set_start_state_to_current_state()
+        arm.set_goal_state(pose_stamped_msg=pose_pince_vers_le_bas(0.4, y, 0.4), pose_link="panda_link8")
+        plan_and_execute(panda, arm, logger)
 
     # 6. Retour à la position de départ
     arm.set_start_state_to_current_state()

@@ -98,10 +98,10 @@ Cochez les cases au fur et à mesure (remplacez `[ ]` par `[x]`) et poussez ce f
 ### Étape 4 — Planifier avec MoveIt · Tutos 09 et 10 (défi : Tuto 11)
 
 - [x] 🥉 Dans RViz : planifier et exécuter un mouvement du Panda, aller à une pose nommée, ajouter un obstacle et replanifier
-- [ ] 🥉 Lancer `sequence.py` : pose nommée, puis pose cartésienne
-- [ ] 🥈 Compléter les TODO de `sequence.py` : pince, obstacle, trois poses qui contournent l'obstacle
+- [x] 🥉 Lancer `sequence.py` : pose nommée, puis pose cartésienne
+- [x] 🥈 Compléter les TODO de `sequence.py` : pince, obstacle, trois poses qui contournent l'obstacle
 - [ ] 🥇 Prise et dépose simulée d'un objet (`prise.py`, Tuto 10), **ou** découvrir Gazebo et ros2_control (Tuto 11)
-- [ ] Réponses dans `reponses/etape4.md`, tag `etape4` poussé
+- [x] Réponses dans `reponses/etape4.md`, tag `etape4` poussé
 
 ---
 
@@ -126,4 +126,11 @@ ros2 run mon_package ecouteur    # terminal 2
 ```bash
 source install/setup.bash
 ros2 launch mini_bras mini_bras.launch.py
+```
+
+### Étape 4 : MoveItPy
+
+```bash
+source install/setup.bash
+ros2 launch tp_moveit_py moveit_py.launch.py script:=sequence
 ```
