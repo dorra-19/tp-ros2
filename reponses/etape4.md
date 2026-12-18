@@ -7,7 +7,8 @@ Pour chaque palier atteint : les commandes utilisées, vos réponses aux questio
 Commandes utilisées :
 
 ```bash
-
+source install/setup.bash
+ros2 launch tp_moveit_py moveit_py.launch.py script:=sequence
 ```
 
 Réponses aux questions :
@@ -27,13 +28,22 @@ Réponses aux questions :
 
 **Question 7.** Dans cette démonstration, c'est ros2_control avec un matériel simulé (mock hardware) qui joue le rôle du robot : il renvoie comme position mesurée la consigne reçue, sans simuler la physique. Pour piloter un vrai Panda, il faudrait remplacer ce matériel simulé par le pilote matériel du vrai robot dans la configuration ros2_control. MoveIt et les contrôleurs resteraient inchangés.
 **Question 8.** J'utiliserais une trajectoire en ligne droite pour l'approche finale (descendre sur l'objet) et pour le dégagement (remonter après la prise). Sur ces phases, la pince doit rester alignée avec l'objet : un chemin courbe pourrait heurter l'objet ou son environnement. Pour les grands déplacements en espace libre, la forme du chemin importe peu, un chemin sans collision suffit.
+### Tuto 10 : MoveItPy
 
+**Tuto 10, question 1.** MoveIt tourne à l'intérieur de mon script : `MoveItPy` embarque le moteur de planification et la scène dans le processus Python, donc il n'y a pas besoin d'un nœud `move_group` séparé.
+**Tuto 10, question 2.** Le launch donne toute la configuration (URDF, SRDF, cinématique, contrôleurs) comme paramètres du nœud nommé `moveit_py`. `MoveItPy(node_name="moveit_py")` lit ses paramètres chez le nœud de ce nom. Avec un autre nom, il ne trouverait pas la configuration.
+**Tuto 10, question 3.** `main` initialise ROS 2 (`rclpy.init()`) et crée un logger. Puis elle crée l'objet `MoveItPy` du nœud `moveit_py`, récupère les deux groupes de planification (`panda_arm` et `hand`) et le moniteur de la scène. Ensuite, premier mouvement : on part de la position actuelle, on fixe le but sur la pose nommée `ready`, puis on planifie et on exécute. Deuxième mouvement, même schéma, mais le but est une pose cartésienne : `panda_link8` à (0,4 ; 0,2 ; 0,4) m dans le repère `panda_link0`, pince vers le bas.
+**Tuto 10, question 4.** `bavard` et `ecouteur` réagissent à des événements (un timer, des messages reçus) : il leur faut un `spin` pour que ces callbacks soient traités. Ce script est une suite d'actions faites l'une après l'autre. `plan` et `execute` attendent leur résultat, puis le script passe à la suite et se termine. MoveItPy gère lui-même ses communications ROS en interne.
+**Tuto 10, question 5.** Le point (1,5 ; 0 ; 0,4) est à 1,5 m de la base, bien au-delà de la longueur du bras du Panda, qui fait un peu moins d'un mètre. Aucune combinaison d'angles ne place la pince là : la cinématique inverse ne trouve pas de solution, donc la planification échoue. Par essais, la distance maximale atteignable devant le robot à 40 cm de hauteur est d'environ [0.8] m.
+**Tuto 10, question 6.** Quand j'ai placé la boîte sur la position visée avant la pose cartésienne, la planification a échoué (`Échec de la planification`) et le bras n'a pas bougé. Le but se trouve alors dans l'obstacle, donc en collision : MoveIt refuse de planifier vers une position où le robot toucherait un objet de la scène.
+**Tuto 10, question 7.** Capture du bras qui contourne le mur :
+![Le bras contourne le mur](images/etape4_obstacle.png)
 ## 🥈 Argent — TODO de sequence.py
 
 Commandes utilisées :
 
 ```bash
-
+ros2 launch tp_moveit_py moveit_py.launch.py script:=sequence
 ```
 
 Réponses aux questions :
